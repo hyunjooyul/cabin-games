@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>기내 오락실</title>
-<meta name="description" content="비행기모드에서도 되는 간단한 게임 8개">
+<meta name="description" content="비행기모드에서도 되는 간단한 게임 9개">
 <meta name="theme-color" content="#16243b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -132,7 +132,7 @@ canvas{position:absolute;display:block}
 
 <main id="home" class="screen"><div class="wrap">
 <h1>기내 오락실</h1>
-<p class="lead">비행기모드에서도 되는 게임 8개</p>
+<p class="lead">비행기모드에서도 되는 게임 9개</p>
 <div id="status" hidden></div>
 <div id="list"></div>
 <p class="foot">기록은 이 폰에만 저장돼요. 하던 게임은 나갔다 와도 이어집니다.</p>
@@ -533,7 +533,8 @@ _t:{get s(){return S},match(a,b,n){const w=[0,0,0];let mx=0;for(let g=0;g<n;g++)
 
 /* ───────── 목록 · 화면 이동 ───────── */
 const GAMES={
-dun:{n:'던전 키우기',h:'오래 하기',d:'쓰러질수록 강해지는 지하 탐험',c:'--c6',m:DUN,i:'<svg viewBox="0 0 50 50"><path d="M5 47V22a20 20 0 0 1 40 0v25z" fill="#1d2a40"/><path d="M12 47h26v-7h-7v-7h-7v-7h-6v-6h-6z" fill="#f8f2e4"/></svg>'},
+ani:{n:'복불복 동물단',h:'오래 하기',d:'뽑고 합쳐서 막는 운빨 디펜스',c:'--c1',href:'defense/index.html',m:{rec(){try{const b=+localStorage.getItem('luck.best');return b?'최고 '+b+'웨이브':''}catch(e){return''}}},i:'<svg viewBox="0 0 50 50"><path d="M9 21L10 4l13 8zM41 21L40 4l-13 8z" fill="#fff8e8"/><circle cx="25" cy="28" r="19" fill="#fff8e8"/><ellipse cx="17.500" cy="26" rx="5" ry="6" fill="#1d2a40"/><ellipse cx="32.500" cy="26" rx="5" ry="6" fill="#1d2a40"/><circle cx="18.500" cy="25" r="1.800" fill="#fff"/><circle cx="33.500" cy="25" r="1.800" fill="#fff"/><ellipse cx="25" cy="34" rx="2.800" ry="2" fill="#1d2a40"/></svg>'},
+dun:{n:'던전 키우기',d:'쓰러질수록 강해지는 지하 탐험',c:'--c6',m:DUN,i:'<svg viewBox="0 0 50 50"><path d="M5 47V22a20 20 0 0 1 40 0v25z" fill="#1d2a40"/><path d="M12 47h26v-7h-7v-7h-7v-7h-6v-6h-6z" fill="#f8f2e4"/></svg>'},
 sud:{n:'스도쿠',d:'끝없이 새 문제, 난이도 4개',c:'--c7',m:SUD,i:'<svg viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#f8f2e4"/><path d="M17.700 3v44M32.300 3v44M3 17.700h44M3 32.300h44" stroke="#1d2a40" stroke-width="2.500"/><g fill="#1d2a40" font-family="sans-serif" font-weight="800" font-size="12" text-anchor="middle"><text x="10.500" y="15">5</text><text x="25" y="29.500">8</text><text x="39.500" y="44">3</text></g></svg>'},
 omk:{n:'오목',d:'옆 사람이랑 둘이, 또는 컴퓨터랑',c:'--c8',m:OMK,i:'<svg viewBox="0 0 50 50"><path d="M9 2v46M25 2v46M41 2v46M2 9h46M2 25h46M2 41h46" stroke="#7d5a33" stroke-width="2"/><circle cx="25" cy="25" r="8" fill="#1d2a40"/><circle cx="41" cy="9" r="7.500" fill="#f8f2e4"/><circle cx="9" cy="41" r="7.500" fill="#1d2a40"/><circle cx="41" cy="25" r="7.500" fill="#f8f2e4"/></svg>'},
 g48:{n:'숫자 합치기',h:'가볍게 하기',d:'밀어서 같은 숫자를 합쳐 2048까지',c:'--c1',m:G48,i:'<svg viewBox="0 0 50 50"><rect x="3" y="3" width="21" height="21" rx="4" fill="#1d2a40"/><rect x="27" y="3" width="21" height="21" rx="4" fill="#f8f2e4"/><rect x="3" y="27" width="21" height="21" rx="4" fill="#f8f2e4"/><rect x="27" y="27" width="21" height="21" rx="4" fill="#1d2a40"/></svg>'},
@@ -543,7 +544,7 @@ sol:{n:'솔리테어',d:'톡 누르면 알아서 이동하는 카드놀이',c:'-
 mem:{n:'짝맞추기',d:'뒤집어서 같은 그림 찾기, 난이도 3개',c:'--c4',m:MEM,i:'<svg viewBox="0 0 50 50"><rect x="2" y="9" width="21" height="31" rx="4" fill="#f8f2e4"/><rect x="27" y="9" width="21" height="31" rx="4" fill="#f8f2e4"/><circle cx="12.500" cy="24.500" r="6" fill="#1d2a40"/><circle cx="37.500" cy="24.500" r="6" fill="#1d2a40"/></svg>'}};
 let cur=null;
 function home(){if(cur){cur.m.close();cur=null}$('#over').hidden=true;stage.innerHTML='';$('#game').hidden=true;$('#home').hidden=false;$('#list').innerHTML='';
-for(const id in GAMES){const g=GAMES[id];if(g.h){const t=document.createElement('h2');t.className='sec';t.textContent=g.h;$('#list').appendChild(t)}const b=document.createElement('button');b.className='ticket';b.dataset.g=id;const r=g.m.rec();b.innerHTML=`<div class="stub" style="--c:var(${g.c})">${g.i}</div><div class="pass"><strong>${g.n}</strong><span>${g.d}</span>${r?`<em>${r}</em>`:''}</div>`;b.onclick=()=>{try{history.pushState({g:id},'')}catch(e){}play(id)};$('#list').appendChild(b)}}
+for(const id in GAMES){const g=GAMES[id];if(g.h){const t=document.createElement('h2');t.className='sec';t.textContent=g.h;$('#list').appendChild(t)}const b=document.createElement('button');b.className='ticket';b.dataset.g=id;const r=g.m.rec();b.innerHTML=`<div class="stub" style="--c:var(${g.c})">${g.i}</div><div class="pass"><strong>${g.n}</strong><span>${g.d}</span>${r?`<em>${r}</em>`:''}</div>`;b.onclick=()=>{if(g.href){location.href=g.href;return}try{history.pushState({g:id},'')}catch(e){}play(id)};$('#list').appendChild(b)}}
 function play(id){cur=GAMES[id];$('#home').hidden=true;$('#game').hidden=false;$('#gt').textContent=cur.n;$('#renew').textContent=cur.m.rn?cur.m.rn[0]:'새 게임';$('#renew').hidden=false;cur.m.open()}
 $('#back').onclick=()=>{if(history.state&&history.state.g)history.back();else home()};
 addEventListener('popstate',()=>{if(cur)home()}); // 갤럭시 뒤로가기 버튼 = 목록으로
