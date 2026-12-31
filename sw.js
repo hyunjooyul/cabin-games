@@ -1,5 +1,5 @@
 // 게임을 수정해서 다시 올릴 때는 아래 버전 숫자를 꼭 올려야 이미 설치한 폰에도 반영됨
-const VERSION = 'cabin-games-v8';
+const VERSION = 'cabin-games-v9';
 const FILES = ['./', './index.html', './defense/index.html', './defense/game.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 
 self.addEventListener('install', e => {
