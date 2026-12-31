@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3b2a5c;color:#fff7e6;
 .res{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;padding:6px 4px;font-variant-numeric:tabular-nums}
 .res small{margin-left:14px;font-weight:500;font-size:14px;color:#d8cbee}
 .luck{height:9px;flex:1;margin:0 10px;border-radius:5px;background:#251a3d;overflow:hidden}.luck i{display:block;height:100%;background:#ffd447}
-.act{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px}.act button{border-radius:14px;min-height:62px;font-weight:800;font-size:17px;line-height:1.25;background:#59418a;padding:4px}
+.act{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:7px}.act button{border-radius:14px;min-height:62px;font-weight:800;font-size:16px;line-height:1.25;background:#59418a;padding:4px 2px}
 .act small{display:block;font-size:13.5px;font-weight:600}.act #sum{background:#ffd447;color:#3b2a5c;font-size:20px}.act button:disabled{opacity:.45}.act button:active:enabled{transform:translateY(2px)}
 #info{display:flex;gap:8px;align-items:center;min-height:46px;margin-bottom:7px;font-size:14px;line-height:1.35}#info p{flex:1;margin:0}#info button{border-radius:11px;min-height:44px;padding:0 14px;font-weight:800;background:#59418a}#info .mg{background:#5fd0a5;color:#1f2b3f}
 #ov{position:fixed;inset:0;background:#1d1430d9;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;z-index:5}#ov[hidden]{display:none}
@@ -23,11 +23,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3b2a5c;color:#fff7e6;
 #ov{overflow-y:auto;align-content:safe center}#ov .s{margin-bottom:8px}#ov .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;width:min(330px,88vw)}#ov .l{display:grid;gap:9px;width:min(310px,88vw)}
 #ov .g button,#ov .l button{background:#59418a;color:#fff7e6;font-size:14px;font-weight:500;padding:11px 8px;line-height:1.35}#ov .l button{font-size:15px;padding:14px}#ov .g b,#ov .l b{display:block;font-size:16px}#ov em{display:block;font-style:normal;font-weight:800;color:#ffd447;margin-top:3px}#ov button:disabled{opacity:.5}
 #bk,#bk2{color:#fff7e6;text-decoration:none;background:#59418a;border-radius:9px;padding:0 11px;line-height:36px;font-size:15px;font-weight:700;white-space:nowrap}#bk2{position:fixed;left:10px;top:max(8px,env(safe-area-inset-top));z-index:6;display:none}#ov:not([hidden])+#bk2{display:block}.top b{font-size:18px}
+.act small{white-space:nowrap}.act #wk.on{background:#ff6fa3;color:#2d1430}#ov .l button{position:relative}#ov .l i{position:absolute;right:9px;top:9px;font-style:normal;font-size:13px;font-weight:800;background:#ffd447;color:#3b2a5c;border-radius:8px;padding:2px 8px}#ov .l b{padding:0 64px}#ov .l em{font-size:14px}#ov .l+.s{margin:14px 0 0;font-size:14px}
 </style></head><body>
 <div id="app"><div class="top"><a href="../index.html" id="bk">← 목록</a><span><b id="wv"></b></span><span id="tm"></span><button id="spd">1배속</button></div>
 <div class="cnt"><i id="cb"></i><span id="ct"></span></div><div id="st"><canvas id="c"></canvas></div>
 <div class="res"><span id="gold"></span><small>행운</small><div class="luck"><i id="lk"></i></div><span id="gem"></span></div>
 <div id="info"></div>
-<div class="act"><button id="gam">행운 뽑기<small>보석 1</small></button><button id="sum"></button><button id="pow"></button></div></div>
+<div class="act"><button id="gam">행운 뽑기<small>보석 1</small></button><button id="sum"></button><button id="pow"></button><button id="wk"></button></div></div>
 <div id="ov"></div><a href="../index.html" id="bk2">← 목록</a>
 <script src="game.js"></script></body></html>
